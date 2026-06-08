@@ -1,0 +1,64 @@
+SystemName SnS2-test
+SystemLabel SnS2-electrode
+
+# Atomic structure .fdf format
+
+%include electrode.fdf
+
+# Basis set (SZ, DZ, DZP, ...)
+
+PAO.BasisSize DZP
+
+# Exchange-correlation functional
+
+XC.functional       GGA
+XC.authors          PBE
+DFTD3    false
+
+DM.UseSaveDM        true
+Diag.ParallelOverK  true
+
+# In the direction that we want to make semi infinite, we need
+# a huge quantity of k points to make sure it is well sampled.
+# Note that the electrode calculation is only done once and then
+# you can use it for any system that contains this electrode.
+
+%block kgrid_Monkhorst_Pack
+9  0   0  0.0
+0  100 0  0.0
+0  0   1  0.0
+%endblock kgrid_Monkhorst_Pack
+
+
+# Real-space integration grid
+
+MeshCutoff         300 Ry
+
+# Spin treatment
+
+SpinPolarized      false
+
+# Self-consistent field (SCF) settings
+
+SCF.Mix              hamiltonian
+MaxSCFIterations   1000
+DM.MixingWeight    0.15
+SCF.Mixer.History    6
+DM.Tolerance       1.d-4
+ElectronicTemperature  300 K
+
+#--  Charge populations --#
+
+# The Mulliken analysis
+Charge.Mulliken         end # print at the end of calculation
+Charge.Mulliken.Format  2   # Addition, Mulliken overlap populations
+
+# Store the density matrix in a .TSDE file and the Hamiltonian in 
+# a .TSHS file. These two lines are equivalent to passing the --electrode
+# flag to the siesta executable. The .TSHS file of the electrode is required
+# by the TranSIESTA calculation.
+
+TS.DE.Save             .True.
+TS.HS.Save             .True.
+
+

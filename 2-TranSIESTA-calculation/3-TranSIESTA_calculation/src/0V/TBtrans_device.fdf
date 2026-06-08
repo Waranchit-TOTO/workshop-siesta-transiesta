@@ -1,0 +1,25 @@
+####
+# TBtrans options
+####
+
+# Properties that we want to compute. In this case, we just want
+# to compute the density of states (DOS), orbital resolved.
+
+TBT.DOS.Gf true
+TBT.DOS.A true
+TBT.DOS.A.All true
+
+# We specify the Energies at which we want to compute the properties.
+# In this case we want to compute them from -10 to 10 eV, every 0.01 eV.
+
+TBT.Contours.Eta 0.01 eV
+
+%block TBT.Contours
+line
+%endblock TBT.Contours
+
+%block TBT.Contour.line
+  from -10 eV to 10 eV
+    delta 0.01 eV
+      method mid-rule
+%endblock TBT.Contour

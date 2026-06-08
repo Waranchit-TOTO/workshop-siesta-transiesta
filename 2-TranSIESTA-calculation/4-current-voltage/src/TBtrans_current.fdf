@@ -1,0 +1,30 @@
+####
+# TBtrans options for I-V calculation
+####
+
+# Interpolation for the bias Hamiltonians
+# The default is a spline interpolation
+# so we only need to specify the
+# Hamiltonian files and their respective
+# applied bias
+%block TBT.HS.Files
+   ../0V/SnS2-device.TSHS      0.  eV
+   ../0.4V/SnS2-device.TSHS    0.4  eV
+   ../0.8V/SnS2-device.TSHS   0.8  eV
+%endblock
+
+# If one is only interested in the IV curves
+# one may reduce the integration to the
+# energy window defined by the chemical potentials.
+# This will greatly increase throughput although the
+# transmission will be calculated in a very reduced
+# energy range dependent on the bias.
+
+%block TBT.Contours
+  IV
+%endblock
+%block TBT.Contour.IV
+   from -|V|/2 - 5 kT to |V|/2 + 5 kT  #minimum to extract the current
+        delta 0.01 eV
+      method mid-rule
+%endblock

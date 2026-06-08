@@ -1,0 +1,73 @@
+SystemName SnS2-test
+SystemLabel SnS2-device
+
+# Atomic structure .fdf format
+
+%include slab-SnS2-2x8.fdf 
+
+# Basis set (SZ, DZ, DZP, ...)
+
+PAO.BasisSize DZP
+
+# Exchange-correlation functional
+
+XC.functional       GGA
+XC.authors          PBE
+DFTD3    false
+
+DM.UseSaveDM        true
+Diag.ParallelOverK  true
+
+# Brillouin zone sampling
+
+%block kgrid_Monkhorst_Pack
+9  0  0  0.0
+0  1  0  0.0
+0  0  1  0.0
+%endblock kgrid_Monkhorst_Pack
+
+
+# Real-space integration grid
+
+MeshCutoff         300 Ry
+
+# Spin treatment
+
+SpinPolarized      false
+
+# Self-consistent field (SCF) settings
+
+SCF.Mix              hamiltonian
+MaxSCFIterations   1000
+DM.MixingWeight    0.1
+SCF.Mixer.History    6
+DM.Tolerance       1.d-4
+ElectronicTemperature  300 K
+
+#--  Charge populations --#
+
+# The Mulliken analysis
+Charge.Mulliken         end # print at the end of calculation
+Charge.Mulliken.Format  2   # Addition, Mulliken overlap populations
+
+# Include file containing TS options: electrodes, contours, etc...
+
+%include TS_device.fdf
+
+# Include file containing TBtrans options
+
+%include TBtrans_device.fdf
+
+TS.DE.Save             true
+TS.HS.Save             true
+
+# Flags to save information about charges and potentials. This instructs
+# TranSIESTA to store these real space quantities in files, which sisl
+# can then read to postprocess/plot.
+#SaveRho                      true
+#SaveDeltaRho                 true
+#SaveElectrostaticPotential   true
+#SaveTotalCharge              true
+#SaveTotalPotential           true
+#SaveIonicCharge              true
+
